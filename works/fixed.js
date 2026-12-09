@@ -136,6 +136,8 @@ function paint(){
   contactsStage.setAttribute('aria-hidden', String(contacts === 0));
   contactsStage.inert = contacts < .99;
   root.classList.toggle('contacts-active', contacts >= .99);
+  // Connect Bible 장면이 보일 때만 배지(웹 링크)를 누를 수 있게 한다 — 안 보이는 링크가 눌리지 않도록
+  root.classList.toggle('cb-active', entry > .5 && momo < .5 && contacts < .5);
   const app = contacts >= .5 || entry < .5 ? ''
     : bbd >= .5 ? 'bbd'
     : momo >= .5 ? 'momo'

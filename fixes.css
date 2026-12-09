@@ -1,0 +1,21 @@
+/* 2026-12 공개 전 손질 */
+/* 스토어 배지: 웹 아이콘만 누를 수 있고, 두 스토어는 출시 전까지 흐리게 */
+.composition>.badges{position:absolute;display:flex;align-items:flex-start;gap:0;pointer-events:none;z-index:5}
+.cb-active .composition>.badges .badge-web{pointer-events:auto}
+.badges img{display:block;width:100%;height:auto}
+.badges .badge-web{flex:106 0 0;display:block;border-radius:6px}
+.badges .badge-web:hover,.badges .badge-web:focus-visible{filter:brightness(1.15);outline:2px solid #7608ad;outline-offset:2px}
+.badges .badge-stores{flex:384 0 0;display:flex;flex-wrap:wrap;position:relative}
+.badges .badge-stores img{width:50%;opacity:.4;filter:grayscale(1)}
+.badges .badge-stores small{position:absolute;left:0;right:0;top:100%;margin-top:.35em;text-align:center;font:600 clamp(10px,.75vw,13px)/1.2 Arial,sans-serif;color:#2b1a0c;letter-spacing:-.01em}
+/* MOMO·BBD 장면에서는 배지를 아예 감춘다 */
+.composition .badges{opacity:calc((1 - var(--momo,0)) * (1 - var(--contacts,0)))}
+/* 첫 화면 구절이 왼쪽에서 들어올 때 잘리지 않도록 자를 경계를 왼쪽으로 넓힌다(데스크톱) */
+@media(min-width:701px){.verse-stage{padding-left:7vw;margin-left:-7vw}}
+/* 맨 아래 주소와 일시정지 단추를 읽을 만한 크기로 */
+footer{font-size:.95rem}
+footer>div{font-size:.85rem;color:rgb(8 8 8 / 85%)}
+footer #toggle{font-size:.85rem;color:#222;border:1px solid rgb(0 0 0 / 25%);border-radius:999px;padding:.35rem .8rem;background:rgb(255 255 255 / 70%)}
+.legal-links{display:flex;gap:.9em;flex-wrap:wrap;margin-top:.3em;font-size:inherit}
+.legal-links a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+@media(max-width:700px){.first-screen footer>div{font-size:11px}.first-screen.contacts-active footer .legal-links a{pointer-events:auto}}
