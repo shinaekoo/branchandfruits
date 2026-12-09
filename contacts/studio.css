@@ -1,0 +1,86 @@
+body[data-panel="contacts"], .contacts-background { background: #99bcd5; }
+
+body[data-panel="contacts"] aside img { mix-blend-mode: multiply; }
+
+.contacts-stage {
+  position: relative;
+  grid-column: 2;
+  grid-row: 1;
+  min-height: 0;
+  min-width: 0;
+}
+
+.contacts-background {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: var(--contacts, 0);
+  pointer-events: none;
+}
+
+.first-screen .contacts-stage {
+  opacity: var(--contacts, 0);
+  transform: translateY(var(--contacts-rise, 0px));
+}
+
+.contacts-art {
+  position: absolute;
+  bottom: 0;
+  right: 6%;
+  width: min(42%, 60dvh);
+  aspect-ratio: 600 / 460;
+  background: url('/works/art/contacts-reference.webp') 88.91% 85.07% / 334.33% 245.65% no-repeat;
+  mask-image: radial-gradient(ellipse at center, #000 54%, transparent 75%);
+  pointer-events: none;
+}
+
+.contacts-copy {
+  position: relative;
+  z-index: 1;
+  overflow: auto;
+  overscroll-behavior: contain;
+  box-sizing: border-box;
+  width: 64%;
+  height: 100%;
+  padding: .5em .75em .7em 0;
+  color: #0b1015;
+  font-size: clamp(.95rem, min(1.24vw, 2.55dvh), 1.55rem);
+  line-height: 1.45;
+  word-break: keep-all;
+}
+
+.contacts-heading {
+  margin: 0 0 1em;
+  font: 750 1em/1.45 Arial, sans-serif;
+  letter-spacing: -.035em;
+}
+
+.contacts-heading span { display: block; }
+.contacts-heading span[lang="ko"] { font-weight: 400; }
+.contacts-copy p { margin: 0 0 1em; }
+.contacts-copy p span[lang="en"] {
+  display: block;
+  max-width: 59ch;
+  margin-top: .3em;
+  color: #203649;
+  font-size: max(.875rem, .88em);
+  line-height: 1.36;
+  text-wrap: pretty;
+}
+.contacts-email { color: inherit; font-weight: 750; text-decoration: none; overflow-wrap: anywhere; }
+.contacts-email:hover, .contacts-email:focus-visible { text-decoration: underline; }
+
+@media (max-width: 700px) {
+  .contacts-stage { grid-column: 1; grid-row: 2; }
+  .contacts-copy { width: 100%; }
+  .contacts-heading, .contacts-copy p { margin-bottom: 1em; }
+  .contacts-copy br { display: none; }
+  .contacts-art { right: 0; width: 58%; opacity: .2; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .first-screen .contacts-stage { transform: none; }
+}
+.contacts-copy .closing-message { margin-top: 2.5em; }
+.contacts-copy .closing-message span[lang="en"] { margin-top: .55em; }
+@media(max-width:700px){.contacts-copy .closing-message { margin-top: 1.5em; }}
