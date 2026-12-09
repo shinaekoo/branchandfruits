@@ -19,3 +19,4 @@ footer #toggle{font-size:.85rem;color:#222;border:1px solid rgb(0 0 0 / 25%);bor
 .legal-links{display:flex;gap:.9em;flex-wrap:wrap;margin-top:.3em;font-size:inherit}
 .legal-links a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 @media(max-width:700px){.first-screen footer>div{font-size:11px}.first-screen.contacts-active footer .legal-links a{pointer-events:auto}}
+.biz{font-weight:600}
